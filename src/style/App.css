@@ -1,4 +1,4 @@
-body{
+body {
     max-width: 500px;
     margin: 20px auto;
 }
@@ -8,4 +8,26 @@ body{
     margin: 10px;
     padding: 5px;
     min-height: 100px;
+    background-color: #46b4ea;
+    border-radius: 15px;
+}
+
+h2 {
+    background-color: aqua;
+}
+
+.subSection {
+    background-color: bisque;
+    border-radius: 5px;
+    padding: 5px;
+    margin: 10px;
+
+}
+
+.contents li {
+    display: flex;
+}
+
+.contents li *{
+    flex: 1;
 }
