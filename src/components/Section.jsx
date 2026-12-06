@@ -1,24 +1,25 @@
 import SubSection from "./SubSection"
-import { useState } from 'react'
-function Section({ section,handleRemove }) {
 
-    const [subList, setSubList] = useState(section.subSections)
-
-
-    function handleClick() {
-        setSubList(subList => [
-            ...subList,
-            { subSectionID: crypto.randomUUID(), content: [] }
-        ])
-    }
-
+function Section({ section, actions }) {
     return (
         <div className="section">
-            <button onClick={handleRemove} >Remove this section</button>
-            <h2> {section.sectionName}    </h2>
-            {subList.map(sub => <SubSection key={sub.subSectionID} subSection={sub} />)}
-            <button onClick={handleClick}>Add {section.sectionName}</button>
+            <button onClick={() => actions.removeSection(section.sectionID)}>Remove this section</button>
+            <input
+                key={section.sectionID}
+                value={section.sectionName}
+                onChange={e => actions.updateSectionName(section.sectionID, e.target.value)}
+            />
+            {section.subSections.map(subSection => (
+                <SubSection
+                    key={subSection.subSectionID}
+                    sectionID={section.sectionID}
+                    subSection={subSection}
+                    actions={actions}
+                />
+            ))}
+            <button onClick={() => actions.addSubSection(section.sectionID)}>Add {section.sectionName}</button>
         </div>
     )
 }
+
 export default Section

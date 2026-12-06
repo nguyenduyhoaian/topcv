@@ -1,23 +1,20 @@
 import Content from "./Content"
-import { useState } from 'react'
 
-export default function SubSection({ subSection }) {
-
-    const [contentList, setContentList] = useState(subSection.content)
-
-    function handleClick() {
-        setContentList(contentList => [...contentList, { key: crypto.randomUUID(), name: "New item", value: "New value" }])
-    }
-
-    function handleRemoveClick(key) {
-        setContentList(contentList => contentList.filter(c => c.key != key))
-    }
-
+export default function SubSection({ sectionID, subSection, actions }) {
     return (
         <div className="subSection">
-            <h3>{subSection.subSectionID}</h3>
-            <Content content={contentList} handleRemoveClick={handleRemoveClick} />
-            <button border="none" onClick={handleClick}>Add more content</button>
+            <input
+                value={subSection.subSectionName}
+                onChange={e => actions.updateSubSectionName(sectionID, subSection.subSectionID, e.target.value)}
+            />
+            <button onClick={() => actions.removeSubSection(sectionID, subSection.subSectionID)}>-</button>
+            <Content
+                content={subSection.content}
+                sectionID={sectionID}
+                subSectionID={subSection.subSectionID}
+                actions={actions}
+            />
+            <button onClick={() => actions.addField(sectionID, subSection.subSectionID)}>Add more field</button>
         </div>
     )
 }

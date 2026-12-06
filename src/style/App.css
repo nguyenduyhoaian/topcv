@@ -1,5 +1,5 @@
 body {
-    max-width: 500px;
+    box-sizing: border-box;
     margin: 20px auto;
 }
 
@@ -10,6 +10,8 @@ body {
     min-height: 100px;
     background-color: #46b4ea;
     border-radius: 15px;
+    display: flex;
+    flex-direction: column;
 }
 
 h2 {
